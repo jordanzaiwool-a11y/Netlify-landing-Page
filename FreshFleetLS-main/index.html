@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshfleet Laundry - Coming Soon</title>
+    <!-- Import a clean, modern font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+         * === BRAND COLOR PALETTE ===
+         * Using your provided colors as CSS variables
+         */
+        :root {
+            --brand-dark-blue: #2A5288;
+            --brand-light-blue: #6CACD8;
+            --brand-off-white: #F4F4F0;
+            --brand-white: #FFFFFF;
+            
+            /* --- Derived Colors --- */
+            --brand-dark-blue-hover: #3a6baf; /* Lighter version of dark blue */
+            --brand-dark-blue-active: #234572; /* Darker version of dark blue */
+            /* --- ADDED: Hover/active for light blue --- */
+            --brand-light-blue-hover: #5a9ac9; /* Darker version of light blue */
+            --brand-light-blue-active: #4a88b9; /* Even darker version of light blue */
+            
+            /* --- CHANGED: Updated text colors --- */
+            --brand-text-primary: var(--brand-light-blue);
+            --brand-text-secondary: #597486; /* A desaturated, darker light blue */
+            --brand-text-on-light-blue: var(--brand-white);
+            --brand-text-on-dark-blue: var(--brand-white);
+
+            --brand-background: var(--brand-off-white);
+            --brand-surface: var(--brand-white); /* For cards */
+            /* --- ADDED: New color for input background --- */
+            --brand-input-bg: #F7FAFC; /* A very light blue/gray */
+            
+            --brand-border: rgba(42, 82, 136, 0.2); /* Transparent dark blue */
+            --brand-focus-ring: rgba(108, 172, 216, 0.4); /* Transparent light blue */
+
+            --color-error: #D93025; /* A clear red for errors */
+            --color-error-bg: #FDECEA;
+
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            
+            /* --- Spacing --- */
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-24: 24px;
+        }
+
+        /*
+         * === KEYFRAME ANIMATIONS ===
+         */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /*
+         * === BASE & LAYOUT ===
+         */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            /* --- CHANGE: Gradient applied to entire body --- */
+            background: linear-gradient(to right, var(--brand-light-blue) 40%, var(--brand-off-white) 60%);
+            background-attachment: fixed; /* Keeps gradient stationary */
+            color: var(--brand-text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /*
+         * === LEFT PANEL (BRANDING) ===
+         * This now uses your light blue background and white text/logo
+         */
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: var(--space-24) 48px;
+            /* --- CHANGE: Made panel transparent --- */
+            background: transparent;
+            color: var(--brand-text-on-light-blue);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            /* Ensure it's on top on mobile */
+            z-index: 10; 
+            /* --- REMOVED: Center content horizontally --- */
+            /* align-items: center; */
+        }
+
+        .logo {
+            max-width: 250px;
+            height: auto;
+            margin-bottom: var(--space-24);
+            /* Handle image loading error via inline attribute on the <img> element */
+        }
+
+        .left-panel h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: var(--space-16);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            /* --- REMOVED: Center text --- */
+            /* text-align: center; */
+        }
+
+        .left-panel .coming-soon {
+            font-size: var(--font-size-3xl, 24px); /* Fallback */
+            font-weight: 600;
+            color: var(--brand-white);
+            margin-bottom: var(--space-16);
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-base);
+            padding: 4px 12px;
+            display: inline-block;
+            animation: pulse 2s infinite ease-in-out;
+            /* --- ADDED: Explicitly center text --- */
+            text-align: center;
+        }
+
+        .left-panel .description {
+            font-size: var(--font-size-lg, 16px);
+            opacity: 0.9;
+            margin-bottom: var(--space-24);
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .left-panel .cta {
+            font-size: var(--font-size-xl, 18px);
+            font-weight: 500;
+            color: var(--brand-light-blue);
+            padding: var(--space-16);
+            /* --- CHANGED: Made background slightly transparent --- */
+            background-color: rgba(255, 255, 255, 0.9);
+            /* --- CHANGED: Made corners more rounded --- */
+            border-radius: var(--radius-lg);
+            border-left: 5px solid var(--brand-light-blue);
+            max-width: 500px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            /* --- ADDED: Backdrop blur for a "frosted glass" effect --- */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        /*
+         * === RIGHT PANEL (FORM) ===
+         */
+        .right-panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 48px;
+            /* --- CHANGE: Made panel transparent & removed shadow --- */
+            background: transparent;
+            /* --- ADDED: Vertical centering for form block --- */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: var(--space-24);
+            /* --- CHANGE: Center block --- */
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-header h2 {
+            /* --- CHANGED: Made font larger --- */
+            font-size: var(--font-size-3xl, 24px);
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+            color: var(--brand-text-primary);
+        }
+
+        .form-header .subtitle {
+            /* --- CHANGED: Made font larger --- */
+            font-size: var(--font-size-lg, 16px);
+            color: var(--brand-text-secondary);
+        }
+
+        .form-card {
+            background-color: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            border: 1px solid var(--brand-border);
+            box-shadow: 0 8px 25px rgba(42, 82, 136, 0.08);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: var(--font-size-xl, 18px);
+            font-weight: 600;
+            margin-bottom: var(--space-16);
+            color: var(--brand-text-primary);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--brand-light-blue);
+        }
+
+        /*
+         * === FORM ELEMENTS ===
+         */
+        .form-group {
+            margin-bottom: var(--space-24);
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-base, 14px);
+            font-weight: 500;
+            margin-bottom: var(--space-8);
+            color: var(--brand-text-primary);
+        }
+
+        .required {
+            color: var(--color-error);
+            margin-left: 2px;
+        }
+
+        .help-text {
+            font-size: var(--font-size-sm, 12px);
+            color: var(--brand-text-secondary);
+            margin-top: var(--space-8);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            font-size: var(--font-size-base, 14px);
+            color: var(--brand-text-primary);
+            /* --- CHANGED: Updated background color --- */
+            background-color: var(--brand-input-bg);
+            border: 1px solid var(--brand-border);
+            border-radius: var(--radius-base);
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        /* --- ADDED: Hover state for inputs --- */
+        .form-control:hover {
+            border-color: rgba(108, 172, 216, 0.5); /* Semi-transparent light blue */
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-light-blue);
+            box-shadow: 0 0 0 3px var(--brand-focus-ring);
+        }
+
+        .form-control.error {
+            border-color: var(--color-error);
+            background-color: var(--color-error-bg);
+        }
+        
+        .form-control::placeholder {
+            /* --- CHANGED: Updated placeholder color --- */
+            color: var(--brand-light-blue);
+            opacity: 0.6;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            padding-right: var(--space-24);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: var(--space-12);
+            background-color: var(--brand-surface);
+            border: 1px solid var(--brand-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover, .checkbox-option:hover {
+            border-color: var(--brand-light-blue);
+            background-color: #f7faff; /* A very light blue */
+        }
+        
+        .radio-option input:checked + label,
+        .checkbox-option input:checked + label {
+            font-weight: 500;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin-right: var(--space-12);
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            /* Style the check/radio itself */
+            accent-color: var(--brand-dark-blue); 
+        }
+
+        /* --- ADDED: Specific style for consent label --- */
+        .consent-label {
+            color: var(--brand-text-secondary);
+            font-size: var(--font-size-sm, 12px);
+        }
+
+        .radio-option label, .checkbox-option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: var(--font-size-base, 14px);
+            color: var(--brand-text-primary);
+        }
+
+        .error-message {
+            display: none;
+            color: var(--color-error);
+            font-size: var(--font-size-sm, 12px);
+            margin-top: var(--space-8);
+            font-weight: 500;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /*
+         * === BUTTONS & ALERTS ===
+         */
+        .btn-submit {
+            width: 100%;
+            padding: var(--space-16) var(--space-24);
+            font-size: var(--font-size-lg, 16px);
+            font-weight: 600;
+            /* --- CHANGED: Updated button colors --- */
+            color: var(--brand-text-on-light-blue);
+            background-color: var(--brand-light-blue);
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: var(--space-24);
+        }
+
+        .btn-submit:hover {
+            /* --- CHANGED: Updated button colors --- */
+            background-color: var(--brand-light-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 172, 216, 0.4); /* Light blue shadow */
+        }
+
+        .btn-submit:active {
+            /* --- CHANGED: Updated button colors --- */
+            background-color: var(--brand-light-blue-active);
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(108, 172, 216, 0.3); /* Light blue shadow */
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .alert {
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            display: none;
+            font-size: var(--font-size-base, 14px);
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background-color: #EAFBF5;
+            border-color: #34C759;
+            color: #217C4A;
+        }
+
+        .alert-error {
+            background-color: var(--color-error-bg);
+            border-color: var(--color-error);
+            color: var(--color-error);
+        }
+
+        /*
+         * === PROGRESS BAR ===
+         */
+        .progress-bar {
+            height: 6px;
+            background-color: var(--brand-border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: var(--space-24);
+            /* --- CHANGE: Center block --- */
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .progress-fill {
+            height: 100%;
+            /* Using brand color */
+            background-color: var(--brand-dark-blue);
+            width: 0%;
+            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 3px;
+        }
+
+        /*
+         * === FOOTER ===
+         */
+        .site-footer {
+            max-width: 700px;
+            margin: var(--space-24) auto 0 auto;
+            padding-top: var(--space-24);
+            text-align: center;
+            font-size: var(--font-size-sm, 12px);
+            color: var(--brand-text-secondary);
+            border-top: 1px solid var(--brand-border);
+        }
+
+        /*
+         * === RESPONSIVE DESIGN ===
+         */
+        @media (max-width: 1024px) {
+            body {
+                overflow: auto;
+                /* --- CHANGE: Gradient direction and attachment for mobile --- */
+                background: linear-gradient(to bottom, var(--brand-light-blue) 15%, var(--brand-off-white) 45%);
+                background-attachment: scroll; 
+            }
+
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .left-panel {
+                position: relative;
+                top: 0;
+                height: auto;
+                padding: 48px;
+                border-radius: 0;
+            }
+
+            .left-panel h1 {
+                font-size: var(--font-size-4xl, 30px);
+            }
+            
+            .right-panel {
+                padding: var(--space-24);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0;
+            }
+            
+            .left-panel {
+                padding: var(--space-24);
+            }
+            
+            .right-panel {
+                padding: var(--space-16);
+            }
+
+            .form-card {
+                padding: var(--space-16);
+                border: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .left-panel h1 {
+                font-size: var(--font-size-3xl, 24px);
+            }
+
+            .left-panel .coming-soon {
+                font-size: var(--font-size-2xl, 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <!-- Use your logo file path here -->
+            <img src="edc2b101-49b3-47d1-aeba-8fbf426a7b8c-1_all_236.jpeg" 
+                 alt="Freshfleet Laundry Logo" 
+                 class="logo"
+                 onerror="this.onerror=null;this.src='https://placehold.co/250x100/FFFFFF/6CACD8?text=Freshfleet+Logo';">
+            
+            <!-- --- CHANGED: Header to uppercase --- -->
+            <h1>A FRESH TAKE ON LAUNDRY IS ARRIVING</h1>
+            <div class="coming-soon">Coming Soon</div>
+            <p class="description">
+                We're launching an eco-friendly, on-demand laundry service for your convenience. Get ready for spotless clothes, delivered right to your door.
+            </p>
+            <div class="cta">
+                Sign up for launch updates and <strong>20% off</strong> your first order!
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="form-header">
+                <!-- --- CHANGED: More engaging text --- -->
+                <h2>Don't Miss the Launch! 🚀</h2>
+                <p class="subtitle">Be the first to know when Freshfleet arrives. Sign up for exclusive launch-day perks!</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="form-card">
+                
+                <div class="alert alert-success" id="successAlert">
+                    ✓ Thank you for signing up! We'll be in touch soon.
+                </div>
+
+                <div class="alert alert-error" id="errorAlert">
+                    ✗ There was an error submitting your form. Please try again.
+                </div>
+
+                <form id="laundryForm" novalidate>
+                    <!-- Personal Information -->
+                    <h2 class="section-title">Personal Information</h2>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="entry.554299661" 
+                            class="form-control" 
+                            required
+                            placeholder="John Smith"
+                        >
+                        <div class="error-message" id="fullNameError">Please enter your full name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            Email Address <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="entry.2003070818" 
+                            class="form-control" 
+                            required
+                            placeholder="john@example.com"
+                        >
+                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                    </div>
+
+                    <!-- --- REMOVED: Phone Number Group --- -->
+                    <!-- --- REMOVED: Preferred Contact Method Group --- -->
+
+                    <!-- --- REMOVED: Service Details Title --- -->
+
+                    <!-- --- REMOVED: Delivery Address Group --- -->
+
+                    <!-- --- REMOVED: How did you hear about us Group --- -->
+
+                    <!-- --- REMOVED: Preferred Pickup/Delivery Day Group --- -->
+
+                    <!-- --- REMOVED: Preferred Pickup/Delivery Time Window Group --- -->
+
+                    <!-- --- REMOVED: Recurring service Group --- -->
+
+                    <!-- --- REMOVED: Additional Information Title --- -->
+
+                    <!-- --- ADDED: Consent Checkbox --- -->
+                    <div class="form-group">
+                         <div class="checkbox-group">
+                            <div class="checkbox-option" style="border: none; padding-left: 0;">
+                                <!-- 
+                                    IMPORTANT: You will need to create a new Google Form with Name, Email,
+                                    and a "Consent" field, then update the 'name' attribute below
+                                    with the new 'entry.XXXX' ID for that consent field.
+                                -->
+                                <input type="checkbox" id="consent" name="entry.XXXXXXXXXX" value="Yes" required>
+                                <label for="consent" class="consent-label">
+                                    I agree to join the Freshfleet Laundry mailing list for launch updates and promotions.
+                                    <span class="required">*</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="error-message" id="consentError">You must consent to join the mailing list</div>
+                    </div>
+
+                    <!-- --- REMOVED: Instructions Group --- -->
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        Get My 20% Off!
+                    </button>
+                </form>
+            </div>
+            
+            <!-- === ADDED FOOTER === -->
+            <footer class="site-footer">
+                © 2025 Freshfleet Laundry. All rights reserved.
+            </footer>
+            <!-- === END OF FOOTER === -->
+
+        </div>
+    </div>
+
+    <script>
+        // === GOOGLE FORM SUBMISSION ===
+        // IMPORTANT: This Google Form ID is from the *previous* file.
+        // You will need to create a new, simpler Google Form with fields for
+        // "Full Name", "Email Address", and "Consent".
+        // Then, update the ID below and the 'name' attributes in the HTML form.
+        const GOOGLE_FORM_ID = '1FAIpQLSfeWVDgAS3c7mlBo3Ps6Z1oqpWDYaTUC6TDR4zSVn18_JXGvQ';
+        const GOOGLE_FORM_URL = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
+
+        const form = document.getElementById('laundryForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successAlert = document.getElementById('successAlert');
+        const errorAlert = document.getElementById('errorAlert');
+        const progressFill = document.getElementById('progressFill');
+
+        // === PROGRESS BAR LOGIC ===
+        function updateProgress() {
+            // --- UPDATED: Simplified for new form ---
+            const inputs = form.querySelectorAll('input[required]');
+            let filledCount = 0;
+            
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    if (input.checked) filledCount++;
+                } else {
+                    if (input.value.trim() !== '') filledCount++;
+                }
+            });
+
+            const progress = (filledCount / inputs.length) * 100;
+            progressFill.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // === VALIDATION LOGIC ===
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        function validatePhone(phone) {
+            // Basic Australian phone validation (allows spaces, 10 digits)
+            const cleaned = phone.replace(/\s/g, '');
+            return /^(0[23478])?\d{8}$/.test(cleaned) || /^\d{10}$/.test(cleaned);
+        }
+
+        function showError(fieldId, errorMsgId, show, message = null) {
+            const field = document.getElementById(fieldId);
+            const errorEl = document.getElementById(errorMsgId);
+            
+            if (show) {
+                if (field) field.classList.add('error');
+                if (errorEl) {
+                    if (message) errorEl.textContent = message;
+                    errorEl.classList.add('show');
+                }
+            } else {
+                if (field) field.classList.remove('error');
+                if (errorEl) errorEl.classList.remove('show');
+            }
+        }
+        
+        function showRadioError(errorMsgId, show) {
+            const errorEl = document.getElementById(errorMsgId);
+            if (show) {
+                errorEl.classList.add('show');
+            } else {
+                errorEl.classList.remove('show');
+            }
+        }
+
+        function validateForm() {
+            let isValid = true;
+
+            // Full Name
+            const fullName = document.getElementById('fullName');
+            if (!fullName.value.trim()) {
+                showError('fullName', 'fullNameError', true);
+                isValid = false;
+            } else {
+                showError('fullName', 'fullNameError', false);
+            }
+
+            // Email
+            const email = document.getElementById('email');
+            if (!email.value.trim() || !validateEmail(email.value)) {
+                showError('email', 'emailError', true, 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                showError('email', 'emailError', false);
+            }
+            
+            // --- REMOVED: Phone Validation ---
+
+            // --- REMOVED: Contact Method Validation ---
+
+            // --- REMOVED: Address Validation ---
+
+            // --- REMOVED: Hear About Validation ---
+
+            // --- REMOVED: Pickup Day Validation ---
+
+            // --- REMOVED: Time Window Validation ---
+
+            // --- REMOVED: Recurring Service Validation ---
+
+            // --- ADDED: Consent Validation ---
+            const consent = document.getElementById('consent');
+            if (!consent.checked) {
+                showRadioError('consentError', true);
+                isValid = false;
+            } else {
+                showRadioError('consentError', false);
+            }
+
+            return isValid;
+        }
+
+        // === FORM SUBMISSION ===
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            successAlert.classList.remove('show');
+            errorAlert.classList.remove('show');
+
+            if (!validateForm()) {
+                // Find the first error and scroll to it
+                const firstError = form.querySelector('.error, .error-message.show');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const formData = new FormData(form);
+
+                await fetch(GOOGLE_FORM_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Google Forms requires 'no-cors' mode for cross-origin submission
+                    body: formData
+                });
+                
+                // Note: 'no-cors' means we can't read the response.
+                // We optimistically assume success here.
+                successAlert.classList.add('show');
+                form.reset();
+                updateProgress(); // Reset progress bar
+                successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                errorAlert.classList.add('show');
+                errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get My 20% Off!';
+            }
+        });
+
+        // === REAL-TIME VALIDATION (on blur) ===
+        function setupBlurValidation() {
+            document.getElementById('fullName').addEventListener('blur', function() {
+                if (!this.value.trim()) showError('fullName', 'fullNameError', true);
+                else showError('fullName', 'fullNameError', false);
+            });
+            
+            document.getElementById('email').addEventListener('blur', function() {
+                if (!this.value.trim()) showError('email', 'emailError', true, 'Please enter a valid email address');
+                else if (!validateEmail(this.value)) showError('email', 'emailError', true, 'Please enter a valid email address');
+                else showError('email', 'emailError', false);
+            });
+            
+            // --- REMOVED: Blur validation for phone, address, etc. ---
+            
+            document.getElementById('consent').addEventListener('change', function() {
+                 if (!this.checked) showRadioError('consentError', true);
+                else showRadioError('consentError', false);
+            });
+        }
+        
+        setupBlurValidation();
+
+        // Initialize progress on load
+        updateProgress();
+    </script>
+</body>
+</html>

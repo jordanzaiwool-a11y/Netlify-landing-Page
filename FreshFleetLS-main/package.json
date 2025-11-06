@@ -1,0 +1,15 @@
+{
+  "name": "freshfleet-laundry-services",
+  "version": "1.0.0",
+  "description": "FreshFleet Laundry Services - Modern eco-friendly laundry service website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "cd freshfleetls && npm run dev",
+    "build": "cd freshfleetls && npm run build",
+    "preview": "cd freshfleetls && npm run preview"
+  },
+  "keywords": ["laundry", "service", "eco-friendly"],
+  "author": "FreshFleet",
+  "license": "UNLICENSED",
+  "private": true
+}
